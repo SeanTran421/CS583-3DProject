@@ -14,17 +14,22 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private Slider _staminaBar;
     [SerializeField] private GameObject _cursorDot;
     [SerializeField] private TMP_Text _interactPromptText;   // e.g., "[E] Open"
-    [SerializeField] private TMP_Text _popupBannerText;      // "Tasks Left: 3" or "Hold Shift to Sprint"
+    [SerializeField] private TMP_Text _popupBannerText;      // "Tasks Left: 3" or "Hold shift to sprint"
+
+    [Header("Popup Fade Settings")]
+    [SerializeField] private float _fadeInDuration = 0.35f;
+    [SerializeField] private float _fadeOutDuration = 0.5f;
 
     [Header("Haunt / Clock Visual Warning")]
-    [SerializeField] private CanvasGroup _hauntVignette;     // Red/dark border image for visual clock warning
-    [SerializeField] private TMP_Text _hauntWarningText;     // "Purify the room! 10s"
+    [SerializeField] private CanvasGroup _hauntVignette;
+    [SerializeField] private TMP_Text _hauntWarningText;
 
     [Header("Menus & End Screens")]
     [SerializeField] private GameObject _pausePanel;
     [SerializeField] private GameObject _deathPanel;         // Red "You died." + Retry/Quit
     [SerializeField] private GameObject _winPanel;
 
+    private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
 
@@ -32,12 +37,27 @@ public class GameHUDController : MonoBehaviour
     {
         if (!_playerState) _playerState = FindAnyObjectByType<PlayerState>();
         if (!_playerInteractor) _playerInteractor = FindAnyObjectByType<PlayerInteractor>();
+
+        if (_popupBannerText)
+        {
+            _bannerCanvasGroup = _popupBannerText.GetComponent<CanvasGroup>();
+            if (!_bannerCanvasGroup)
+                _bannerCanvasGroup = _popupBannerText.gameObject.AddComponent<CanvasGroup>();
+            _bannerCanvasGroup.alpha = 0f;
+            _popupBannerText.gameObject.SetActive(false);
+        }
     }
 
     private void Start()
     {
-        if (_interactPromptText) _interactPromptText.text = "";
-        ShowTemporaryBanner("Hold Shift to Sprint", 4f);
+        if (_interactPromptText)
+        {
+            _interactPromptText.text = "";
+            _interactPromptText.gameObject.SetActive(false);
+        }
+
+        // Stamina bar starts hidden until Shift is held
+        if (_staminaBar) _staminaBar.gameObject.SetActive(false);
     }
 
     private void OnEnable()
@@ -86,6 +106,13 @@ public class GameHUDController : MonoBehaviour
         GameEvents.OnGameOver -= ShowEndScreen;
     }
 
+    // Called by PlayerHudHelper when Shift is pressed or released
+    public void SetStaminaBarVisible(bool visible)
+    {
+        if (_staminaBar && _staminaBar.gameObject.activeSelf != visible)
+            _staminaBar.gameObject.SetActive(visible);
+    }
+
     private void HandleControlModeChanged(ControlMode mode)
     {
         bool showCrosshair = mode == ControlMode.Gameplay || mode == ControlMode.Hidden;
@@ -111,6 +138,7 @@ public class GameHUDController : MonoBehaviour
         if (_staminaBar) _staminaBar.value = max > 0 ? current / max : 0f;
     }
 
+    // Triggered only when a task is completed; displays remaining count
     private void HandleTasksUpdated(int completed, int total)
     {
         int remaining = Mathf.Max(0, total - completed);
@@ -129,25 +157,47 @@ public class GameHUDController : MonoBehaviour
         if (_interactPromptText) _interactPromptText.gameObject.SetActive(false);
     }
 
-    private void ShowTemporaryBanner(string message, float duration)
+    private void ShowTemporaryBanner(string message, float holdDuration)
     {
-        if (!_popupBannerText) return;
+        if (!_popupBannerText || !_bannerCanvasGroup) return;
         if (_popupRoutine != null) StopCoroutine(_popupRoutine);
-        _popupRoutine = StartCoroutine(BannerRoutine(message, duration));
+        _popupRoutine = StartCoroutine(BannerFadeRoutine(message, holdDuration));
     }
 
-    private IEnumerator BannerRoutine(string message, float duration)
+    private IEnumerator BannerFadeRoutine(string message, float holdDuration)
     {
         _popupBannerText.text = message;
         _popupBannerText.gameObject.SetActive(true);
-        yield return new WaitForSeconds(duration);
+
+        // Fade In
+        float t = 0f;
+        while (t < _fadeInDuration)
+        {
+            t += Time.deltaTime;
+            _bannerCanvasGroup.alpha = Mathf.Clamp01(t / _fadeInDuration);
+            yield return null;
+        }
+        _bannerCanvasGroup.alpha = 1f;
+
+        // Hold visible
+        yield return new WaitForSeconds(holdDuration);
+
+        // Fade Out
+        t = 0f;
+        while (t < _fadeOutDuration)
+        {
+            t += Time.deltaTime;
+            _bannerCanvasGroup.alpha = 1f - Mathf.Clamp01(t / _fadeOutDuration);
+            yield return null;
+        }
+        _bannerCanvasGroup.alpha = 0f;
         _popupBannerText.gameObject.SetActive(false);
     }
 
-    private void StartHauntVisual(float seconds)
+    private void StartHauntVisual(float warningSeconds)
     {
         if (_hauntRoutine != null) StopCoroutine(_hauntRoutine);
-        _hauntRoutine = StartCoroutine(HauntPulseRoutine(seconds));
+        _hauntRoutine = StartCoroutine(HauntPulseRoutine(warningSeconds));
     }
 
     private void StopHauntVisual()
@@ -157,9 +207,9 @@ public class GameHUDController : MonoBehaviour
         if (_hauntWarningText) _hauntWarningText.gameObject.SetActive(false);
     }
 
-    private IEnumerator HauntPulseRoutine(float seconds)
+    private IEnumerator HauntPulseRoutine(float warningSeconds)
     {
-        float remaining = seconds;
+        float remaining = warningSeconds;
         if (_hauntWarningText) _hauntWarningText.gameObject.SetActive(true);
 
         while (remaining > 0f)
@@ -169,7 +219,7 @@ public class GameHUDController : MonoBehaviour
                 _hauntVignette.alpha = 0.25f + 0.35f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI));
 
             if (_hauntWarningText)
-                _hauntWarningText.text = $"When the clock ticks, you have {Mathf.CeilToInt(remaining)}s left!";
+                _hauntWarningText.text = $"Haunting begins in {Mathf.CeilToInt(remaining)}s!";
 
             yield return null;
         }

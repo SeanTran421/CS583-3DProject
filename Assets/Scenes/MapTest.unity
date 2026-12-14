@@ -1003,6 +1003,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1147182482054875328, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
+      propertyPath: _enemyAlertDistance
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1823223879598404671, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
       propertyPath: m_Pivot.y
       value: 0.5

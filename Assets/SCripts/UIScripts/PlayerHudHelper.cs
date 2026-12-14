@@ -10,7 +10,7 @@ public class PlayerHudHelper : MonoBehaviour
     [SerializeField] private float _reEnableSprintThreshold = 25f; // Must recover 25% before sprinting again
 
     [Header("Enemy Sprint Hint")]
-    [SerializeField] private float _enemyAlertDistance = 12f;
+    [SerializeField] private float _enemyAlertDistance = 8f;
 
     [Header("Task Tracking")]
     [SerializeField] private int _totalTasks = 5;
@@ -26,6 +26,7 @@ public class PlayerHudHelper : MonoBehaviour
     private EnemyAI _enemyAI;
     private GameHUDController _hud;
     private InputAction _sprintAction;
+    private Vector3 _enemyStartPos;
 
     private void Awake()
     {
@@ -40,6 +41,8 @@ public class PlayerHudHelper : MonoBehaviour
         _sprintAction = InputSystem.actions.FindAction("Sprint");
 
         GameEvents.RaiseStaminaChanged(_currentStamina, _maxStamina);
+
+        if (_enemyAI != null) _enemyStartPos = _enemyAI.transform.position;
     }
 
     private void Update()
@@ -105,10 +108,9 @@ public class PlayerHudHelper : MonoBehaviour
 
     private void CheckFirstEnemyEncounter()
     {
-        if (_hasShownSprintHint || _enemyAI == null || _controller == null) return;
+        if (_hasShownSprintHint || _enemyAI == null) return;
 
-        float dist = Vector3.Distance(_enemyAI.transform.position, _controller.transform.position);
-        if (_enemyAI.canSeePlayer || dist <= _enemyAlertDistance)
+        if (_enemyAI.canSeePlayer)
         {
             _hasShownSprintHint = true;
             GameEvents.RaiseTutorialPopup("Hold shift to sprint", 4f);

@@ -6,6 +6,10 @@ using TMPro;
 
 public class GameHUDController : MonoBehaviour
 {
+    [Header("Teammate References")]
+    [SerializeField] private PlayerState _playerState;
+    [SerializeField] private PlayerInteractor _playerInteractor;
+
     [Header("HUD Elements")]
     [SerializeField] private Slider _staminaBar;
     [SerializeField] private GameObject _cursorDot;
@@ -24,14 +28,30 @@ public class GameHUDController : MonoBehaviour
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
 
+    private void Awake()
+    {
+        if (!_playerState) _playerState = FindAnyObjectByType<PlayerState>();
+        if (!_playerInteractor) _playerInteractor = FindAnyObjectByType<PlayerInteractor>();
+    }
+
     private void Start()
     {
-        // Show initial sprint hint on spawn
+        if (_interactPromptText) _interactPromptText.text = "";
         ShowTemporaryBanner("Hold Shift to Sprint", 4f);
     }
 
     private void OnEnable()
     {
+        if (_playerState != null)
+        {
+            _playerState.OnCaught += HandlePlayerCaught;
+            _playerState.OnModeChanged += HandleControlModeChanged;
+        }
+        if (_playerInteractor != null)
+        {
+            _playerInteractor.OnPromptChanged += UpdateInteractPrompt;
+        }
+
         GameEvents.OnStaminaChanged += UpdateStamina;
         GameEvents.OnTasksUpdated += HandleTasksUpdated;
         GameEvents.OnShowInteractPrompt += ShowInteract;
@@ -45,6 +65,16 @@ public class GameHUDController : MonoBehaviour
 
     private void OnDisable()
     {
+        if (_playerState != null)
+        {
+            _playerState.OnCaught -= HandlePlayerCaught;
+            _playerState.OnModeChanged -= HandleControlModeChanged;
+        }
+        if (_playerInteractor != null)
+        {
+            _playerInteractor.OnPromptChanged -= UpdateInteractPrompt;
+        }
+
         GameEvents.OnStaminaChanged -= UpdateStamina;
         GameEvents.OnTasksUpdated -= HandleTasksUpdated;
         GameEvents.OnShowInteractPrompt -= ShowInteract;
@@ -54,6 +84,26 @@ public class GameHUDController : MonoBehaviour
         GameEvents.OnHauntTimerStopped -= StopHauntVisual;
         GameEvents.OnGamePaused -= TogglePause;
         GameEvents.OnGameOver -= ShowEndScreen;
+    }
+
+    private void HandleControlModeChanged(ControlMode mode)
+    {
+        bool showCrosshair = mode == ControlMode.Gameplay || mode == ControlMode.Hidden;
+        if (_cursorDot) _cursorDot.SetActive(showCrosshair);
+        if (!showCrosshair && _interactPromptText) _interactPromptText.gameObject.SetActive(false);
+    }
+
+    private void UpdateInteractPrompt(string prompt)
+    {
+        if (!_interactPromptText) return;
+        _interactPromptText.text = prompt ?? "";
+        _interactPromptText.gameObject.SetActive(!string.IsNullOrEmpty(prompt));
+    }
+
+    private void HandlePlayerCaught()
+    {
+        GameEvents.RaisePlayerDied();
+        ShowEndScreen(false);
     }
 
     private void UpdateStamina(float current, float max)
@@ -115,7 +165,6 @@ public class GameHUDController : MonoBehaviour
         while (remaining > 0f)
         {
             remaining -= Time.deltaTime;
-            // Visual pulse synced once per second to match clock ticks
             if (_hauntVignette)
                 _hauntVignette.alpha = 0.25f + 0.35f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI));
 
@@ -129,10 +178,27 @@ public class GameHUDController : MonoBehaviour
 
     private void TogglePause(bool isPaused)
     {
+        if (_playerState != null && _playerState.IsDead) return;
+
         if (_pausePanel) _pausePanel.SetActive(isPaused);
         Time.timeScale = isPaused ? 0f : 1f;
-        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = isPaused;
+
+        if (isPaused)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else if (_playerState != null)
+        {
+            bool freeCursor = _playerState.Mode == ControlMode.Minigame || _playerState.Mode == ControlMode.Dead;
+            Cursor.lockState = freeCursor ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = freeCursor;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     private void ShowEndScreen(bool didWin)
@@ -145,7 +211,6 @@ public class GameHUDController : MonoBehaviour
         else if (!didWin && _deathPanel) _deathPanel.SetActive(true);
     }
 
-    // Hook these to UI Buttons in the Inspector
     public void OnResumeButton() => GameEvents.RaiseGamePaused(false);
     public void OnRetryButton()
     {

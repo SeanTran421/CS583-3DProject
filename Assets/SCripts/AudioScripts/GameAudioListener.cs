@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameAudioListener : MonoBehaviour
 {
@@ -10,10 +11,10 @@ public class GameAudioListener : MonoBehaviour
     [SerializeField] private CharacterController _controller;
 
     [Header("Audio Sources (Assign 5 separate AudioSources)")]
-    [SerializeField] private AudioSource _sfxSource;          // One-shots (clicks, footsteps)
-    [SerializeField] private AudioSource _ambienceSource;     // Loop: Ambience
+    [SerializeField] private AudioSource _sfxSource;          // One-shots (clicks, footsteps, stings)
+    [SerializeField] private AudioSource _ambienceSource;     // Loop: Ambience / You_died
     [SerializeField] private AudioSource _ghostComingSource;  // Loop: Ghost_coming
-    [SerializeField] private AudioSource _heartbeatSource;    // Loop: Heartbeat
+    [SerializeField] private AudioSource _heartbeatSource;    // Non-looping: Heartbeat
     [SerializeField] private AudioSource _lowStaminaSource;   // Loop: Low_stamina
 
     [Header("Loop Clips")]
@@ -47,9 +48,24 @@ public class GameAudioListener : MonoBehaviour
     private bool _isExhausted;
     private bool _isPaused;
     private bool _gameEnded;
+    private bool _musicEnabled = true;
+    private bool _allAudioEnabled = true;
     private Coroutine _deathAudioRoutine;
 
     private void Awake()
+    {
+        FindSceneReferences();
+
+        if (_sfxSource) _sfxSource.ignoreListenerPause = true;
+        if (_ambienceSource) _ambienceSource.ignoreListenerPause = true;
+
+        InitLoop(_ambienceSource, _ambienceClip, _ambienceVolume, loop: true, playNow: true);
+        InitLoop(_ghostComingSource, _ghostComingClip, _hauntLoopVolume, loop: true, playNow: false);
+        InitLoop(_heartbeatSource, _heartbeatClip, _hauntLoopVolume, loop: false, playNow: false);
+        InitLoop(_lowStaminaSource, _lowStaminaClip, _lowStaminaVolume, loop: true, playNow: false);
+    }
+
+    private void FindSceneReferences()
     {
         if (!_playerState) _playerState = FindAnyObjectByType<PlayerState>();
         if (!_playerInteractor) _playerInteractor = FindAnyObjectByType<PlayerInteractor>();
@@ -59,19 +75,12 @@ public class GameAudioListener : MonoBehaviour
                 ? _playerState.GetComponent<CharacterController>()
                 : FindAnyObjectByType<CharacterController>();
         }
-
-        // Ignore AudioListener.pause so You_died loop and Quit_button still play when Time.timeScale = 0
-        if (_sfxSource) _sfxSource.ignoreListenerPause = true;
-        if (_ambienceSource) _ambienceSource.ignoreListenerPause = true;
-
-        InitLoop(_ambienceSource, _ambienceClip, _ambienceVolume, playNow: true);
-        InitLoop(_ghostComingSource, _ghostComingClip, _hauntLoopVolume, playNow: false);
-        InitLoop(_heartbeatSource, _heartbeatClip, _hauntLoopVolume, playNow: false);
-        InitLoop(_lowStaminaSource, _lowStaminaClip, _lowStaminaVolume, playNow: false);
     }
 
     private void OnEnable()
     {
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+
         GameEvents.OnExhaustedStateChanged += HandleExhausted;
         GameEvents.OnHauntTimerStarted += HandleHauntStarted;
         GameEvents.OnHauntTimerStopped += HandleHauntStopped;
@@ -83,6 +92,8 @@ public class GameAudioListener : MonoBehaviour
 
     private void OnDisable()
     {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+
         GameEvents.OnExhaustedStateChanged -= HandleExhausted;
         GameEvents.OnHauntTimerStarted -= HandleHauntStarted;
         GameEvents.OnHauntTimerStopped -= HandleHauntStopped;
@@ -90,6 +101,41 @@ public class GameAudioListener : MonoBehaviour
         GameEvents.OnPlayerDied -= HandlePlayerDied;
         GameEvents.OnGameOver -= HandleGameOver;
         GameEvents.OnGamePaused -= HandleGamePaused;
+    }
+
+    private void OnDestroy()
+    {
+        StopAllAudioCleanly();
+    }
+
+    private void OnApplicationQuit()
+    {
+        StopAllAudioCleanly();
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (_deathAudioRoutine != null)
+        {
+            StopCoroutine(_deathAudioRoutine);
+            _deathAudioRoutine = null;
+        }
+
+        _gameEnded = false;
+        _isPaused = false;
+        _isExhausted = false;
+
+        StopAllAudioCleanly();
+        FindSceneReferences();
+
+        if (_ambienceSource && _ambienceClip)
+        {
+            _ambienceSource.clip = _ambienceClip;
+            _ambienceSource.volume = _ambienceVolume;
+            _ambienceSource.loop = true;
+            _ambienceSource.mute = !_musicEnabled;
+            _ambienceSource.Play();
+        }
     }
 
     private void Update()
@@ -122,11 +168,11 @@ public class GameAudioListener : MonoBehaviour
         }
     }
 
-    private void InitLoop(AudioSource source, AudioClip clip, float volume, bool playNow)
+    private void InitLoop(AudioSource source, AudioClip clip, float volume, bool loop, bool playNow)
     {
         if (!source) return;
         source.clip = clip;
-        source.loop = true;
+        source.loop = loop;
         source.playOnAwake = false;
         source.volume = volume;
         if (playNow && clip != null)
@@ -139,7 +185,7 @@ public class GameAudioListener : MonoBehaviour
             _sfxSource.PlayOneShot(clip, _sfxVolume * scale);
     }
 
-    // Event Handlers
+    // --- Event Handlers ---
 
     private void HandleExhausted(bool exhausted)
     {
@@ -161,10 +207,17 @@ public class GameAudioListener : MonoBehaviour
         if (_gameEnded) return;
 
         if (_ghostComingSource && _ghostComingClip && !_ghostComingSource.isPlaying)
+        {
+            _ghostComingSource.loop = true;
             _ghostComingSource.Play();
+        }
 
-        if (_heartbeatSource && _heartbeatClip && !_heartbeatSource.isPlaying)
+        if (_heartbeatSource && _heartbeatClip)
+        {
+            _heartbeatSource.loop = false;
+            _heartbeatSource.Stop();
             _heartbeatSource.Play();
+        }
     }
 
     private void HandleHauntStopped()
@@ -186,7 +239,6 @@ public class GameAudioListener : MonoBehaviour
 
     private IEnumerator DeathAudioSequence()
     {
-        // Ghost_attack plays immediately when caught
         float attackDelay = 0f;
         if (_ghostAttackClip)
         {
@@ -197,7 +249,8 @@ public class GameAudioListener : MonoBehaviour
         if (attackDelay > 0f)
             yield return new WaitForSecondsRealtime(attackDelay);
 
-        // Transition into You_died loop on the Death Panel
+        if (!_gameEnded) yield break;
+
         if (_ambienceSource && _youDiedLoopClip)
         {
             _ambienceSource.clip = _youDiedLoopClip;
@@ -234,7 +287,7 @@ public class GameAudioListener : MonoBehaviour
         else
         {
             if (_ghostComingSource && _ghostComingSource.time > 0f) _ghostComingSource.UnPause();
-            if (_heartbeatSource && _heartbeatSource.time > 0f) _heartbeatSource.UnPause();
+            if (_heartbeatSource && _heartbeatSource.isPlaying) _heartbeatSource.UnPause();
             if (_lowStaminaSource && _isExhausted) _lowStaminaSource.UnPause();
         }
     }
@@ -247,72 +300,51 @@ public class GameAudioListener : MonoBehaviour
         if (_lowStaminaSource) _lowStaminaSource.Stop();
     }
 
-    // Public Hooks (Wire to UI Buttons, Flashlight, or Item Scripts)
+    public void StopAllAudioCleanly()
+    {
+        if (_deathAudioRoutine != null)
+        {
+            StopCoroutine(_deathAudioRoutine);
+            _deathAudioRoutine = null;
+        }
+
+        if (_sfxSource) _sfxSource.Stop();
+        StopGameplayLoops();
+    }
+
+    // --- Public Hooks ---
 
     public void PlayRitualComplete() => PlayOneShot(_ritualCompleteClip, 1f);
     public void PlayFlashlightClick() => PlayOneShot(_flashlightClickClip, 0.85f);
     public void PlayItemPickup() => PlayOneShot(_itemPickupClip, 0.9f);
     public void PlayItemDrop() => PlayOneShot(_itemDropClip, 0.9f);
-    public void PlayQuitButton() => PlayOneShot(_quitButtonClip, 1f);
+    public void PlayQuitButton()
+    {
+        StopGameplayLoops();
+        PlayOneShot(_quitButtonClip, 1f);
+    }
     public void PlayToggle() => PlayOneShot(_toggleClip, 0.9f);
-    private bool _musicEnabled = true;
-    private bool _allAudioEnabled = true;
 
-    // Optional UI Toggle hooks for Pause Menu (Master Audio & BG Ambience)
     public void SetMasterAudioEnabled(bool enabled)
     {
+        _allAudioEnabled = enabled;
         AudioListener.volume = enabled ? 1f : 0f;
         PlayToggle();
     }
 
     public void SetBackgroundMusicEnabled(bool enabled)
     {
+        _musicEnabled = enabled;
         if (_ambienceSource) _ambienceSource.mute = !enabled;
         PlayToggle();
     }
 
-    public void ToggleMusic() => ToggleMusic(!_musicEnabled);
-    public void ToggleMusic(bool enabled)
-    {
-        _musicEnabled = enabled;
-        if (_ambienceSource) _ambienceSource.mute = !_musicEnabled;
-        PlayToggle();
-    }
+    public void ToggleMusic() => SetBackgroundMusicEnabled(!_musicEnabled);
+    public void ToggleMusic(bool enabled) => SetBackgroundMusicEnabled(enabled);
 
-    public void ToggleAllAudio() => ToggleAllAudio(!_allAudioEnabled);
-    public void ToggleAllAudio(bool enabled)
-    {
-        _allAudioEnabled = enabled;
-        AudioListener.volume = _allAudioEnabled ? 1f : 0f;
-        PlayToggle();
-    }
+    public void ToggleAllAudio() => SetMasterAudioEnabled(!_allAudioEnabled);
+    public void ToggleAllAudio(bool enabled) => SetMasterAudioEnabled(enabled);
 
-    public void PlayUIClick()
-    {
-        PlayOneShot(_toggleClip, 0.9f);
-    }
-
-    public void PlayUIClick(AudioClip clip)
-    {
-        PlayOneShot(clip != null ? clip : _toggleClip, 0.9f);
-    }
-
-    private void OnDestroy()
-    {
-        StopAllAudioCleanly();
-    }
-
-    private void OnApplicationQuit()
-    {
-        StopAllAudioCleanly();
-    }
-
-    private void StopAllAudioCleanly()
-    {
-        if (_sfxSource) _sfxSource.Stop();
-        if (_ambienceSource) _ambienceSource.Stop();
-        if (_ghostComingSource) _ghostComingSource.Stop();
-        if (_heartbeatSource) _heartbeatSource.Stop();
-        if (_lowStaminaSource) _lowStaminaSource.Stop();
-    }
+    public void PlayUIClick() => PlayOneShot(_toggleClip, 0.9f);
+    public void PlayUIClick(AudioClip clip) => PlayOneShot(clip != null ? clip : _toggleClip, 0.9f);
 }

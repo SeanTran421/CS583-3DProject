@@ -2783,7 +2783,7 @@ MonoBehaviour:
   _settingsPanel: {fileID: 2105291999}
   _musicToggle: {fileID: 1871450023}
   _audioToggle: {fileID: 1912794142}
-  _gameplaySceneName: MapTest
+  _gameplaySceneName: MapDraft
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

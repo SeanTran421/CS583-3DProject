@@ -142,7 +142,7 @@ public class GameHUDController : MonoBehaviour
     private void HandleTasksUpdated(int completed, int total)
     {
         int remaining = Mathf.Max(0, total - completed);
-        ShowTemporaryBanner($"Tasks Left: {remaining}", 3.5f);
+        ShowTemporaryBanner($"Rituals Left: {remaining}", 3.5f);
     }
 
     private void ShowInteract(string prompt)
@@ -219,7 +219,7 @@ public class GameHUDController : MonoBehaviour
                 _hauntVignette.alpha = 0.25f + 0.35f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI));
 
             if (_hauntWarningText)
-                _hauntWarningText.text = $"Haunting begins in {Mathf.CeilToInt(remaining)}s!";
+                _hauntWarningText.text = $"{Mathf.CeilToInt(remaining)}";
 
             yield return null;
         }

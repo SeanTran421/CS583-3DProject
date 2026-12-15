@@ -1,3 +1,5 @@
+/*
+
 using UnityEngine;
 
 
@@ -13,7 +15,7 @@ public class InteractionPromptUI : MonoBehaviour
 
     void Awake()
     {
-        if (interactor == null) interactor = FindFirstObjectByType<PlayerInteractor>();
+        if (interactor == null) interactor = FindAnyObjectByType<PlayerInteractor>();
     }
 
     void OnEnable()
@@ -50,3 +52,5 @@ public class InteractionPromptUI : MonoBehaviour
             GUI.Label(new Rect(cx - 200, cy + 30, 400, 40), text, style);
     }
 }
+
+*/

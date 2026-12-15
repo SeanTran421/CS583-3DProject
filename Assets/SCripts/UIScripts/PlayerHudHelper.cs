@@ -9,9 +9,6 @@ public class PlayerHudHelper : MonoBehaviour
     [SerializeField] private float _regenPerSecond = 18f;
     [SerializeField] private float _reEnableSprintThreshold = 25f; // Must recover 25% before sprinting again
 
-    [Header("Enemy Sprint Hint")]
-    [SerializeField] private float _enemyAlertDistance = 8f;
-
     [Header("Task Tracking")]
     [SerializeField] private int _totalTasks = 5;
 

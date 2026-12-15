@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Tracks the completion of the overall holy water ritual
-public class HolyWaterRitual : MonoBehaviour
+public class HolyWaterRitual : MonoBehaviour, IRitual
 {
     // Assign all required holy water spots through the Inspector
     // The number of spots can be changed without modifying the script

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SaltRitual : MonoBehaviour
+public class SaltRitual : MonoBehaviour, IRitual
 {
     [SerializeField] private SaltSpot[] saltSpots;
 

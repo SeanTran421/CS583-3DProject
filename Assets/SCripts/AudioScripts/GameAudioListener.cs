@@ -44,6 +44,19 @@ public class GameAudioListener : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _hauntLoopVolume = 0.8f;
     [SerializeField, Range(0f, 1f)] private float _lowStaminaVolume = 0.65f;
 
+    [Header("Item & Ritual SFX")]
+    [SerializeField] private AudioClip itemPickupClip;
+    [SerializeField] private AudioClip itemDropClip;
+    [SerializeField] private AudioClip sprayPaintClip;
+    [SerializeField] private AudioClip sprayWaterClip;
+    [SerializeField] private AudioClip burnDollClip;
+    [SerializeField] private AudioClip saltShakerClip;
+
+    [Header("Enemy AI SFX")]
+    [SerializeField] private AudioSource enemyAudioSource; // 3D spatial AudioSource on the ghost/enemy
+    [SerializeField] private AudioClip enemyHauntLoopClip;
+    [SerializeField] private AudioClip enemySpottedClip;
+
     private float _stepTimer;
     private bool _isExhausted;
     private bool _isPaused;
@@ -312,12 +325,32 @@ public class GameAudioListener : MonoBehaviour
         StopGameplayLoops();
     }
 
-    // --- Public Hooks ---
+    // Public Hooks
 
     public void PlayRitualComplete() => PlayOneShot(_ritualCompleteClip, 1f);
     public void PlayFlashlightClick() => PlayOneShot(_flashlightClickClip, 0.85f);
     public void PlayItemPickup() => PlayOneShot(_itemPickupClip, 0.9f);
     public void PlayItemDrop() => PlayOneShot(_itemDropClip, 0.9f);
+    public void PlaySprayPaint() => PlayOneShot(sprayPaintClip);
+    public void PlaySprayWater() => PlayOneShot(sprayWaterClip);
+    public void PlayBurnDoll() => PlayOneShot(burnDollClip);
+    public void PlaySaltShaker() => PlayOneShot(saltShakerClip);
+    public void PlayEnemySpotted() => PlayOneShot(enemySpottedClip);
+
+    public void SetEnemyHauntAudio(bool active)
+    {
+        if (enemyAudioSource == null) return;
+        if (active && !enemyAudioSource.isPlaying)
+        {
+            enemyAudioSource.clip = enemyHauntLoopClip;
+            enemyAudioSource.loop = true;
+            enemyAudioSource.Play();
+        }
+        else if (!active && enemyAudioSource.isPlaying)
+        {
+            enemyAudioSource.Stop();
+        }
+    }
     public void PlayQuitButton()
     {
         StopGameplayLoops();

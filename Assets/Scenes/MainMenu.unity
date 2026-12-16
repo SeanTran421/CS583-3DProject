@@ -976,8 +976,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Profitable Banishment
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f21a4b6575c423c499ee1b08eaf82022, type: 2}
-  m_sharedMaterial: {fileID: -2740286853365446870, guid: f21a4b6575c423c499ee1b08eaf82022, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0d9752e3918849b41936dfd0ce79f6c4, type: 2}
+  m_sharedMaterial: {fileID: -5159614606415941541, guid: 0d9752e3918849b41936dfd0ce79f6c4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -29,6 +29,10 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private GameObject _deathPanel;         // Red "You died." + Retry/Quit
     [SerializeField] private GameObject _winPanel;
 
+    [Header("Pause & Controls UI")]
+    [SerializeField] private GameObject pauseMainGroup; // holds Resume, Controls, Quit buttons
+    [SerializeField] private GameObject controlsPanel;
+
     private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
@@ -271,5 +275,17 @@ public class GameHUDController : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void OpenControls()
+    {
+        if (pauseMainGroup != null) pauseMainGroup.SetActive(false);
+        if (controlsPanel != null) controlsPanel.SetActive(true);
+    }
+
+    public void CloseControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(false);
+        if (pauseMainGroup != null) pauseMainGroup.SetActive(true);
     }
 }

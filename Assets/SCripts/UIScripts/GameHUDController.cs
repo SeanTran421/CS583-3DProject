@@ -32,6 +32,7 @@ public class GameHUDController : MonoBehaviour
     [Header("Pause & Controls UI")]
     [SerializeField] private GameObject pauseMainGroup; // holds Resume, Controls, Quit buttons
     [SerializeField] private GameObject controlsPanel;
+    [SerializeField] private MonoBehaviour playerLookScript;
 
     [Header("Ritual HUD")]
     [SerializeField] private TextMeshProUGUI ritualsLeftText;
@@ -330,5 +331,28 @@ public class GameHUDController : MonoBehaviour
     {
         if (controlsPanel != null) controlsPanel.SetActive(false);
         if (pauseMainGroup != null) pauseMainGroup.SetActive(true);
+    }
+
+    public void PauseGame()
+    {
+        _pausePanel.SetActive(true);
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (playerLookScript != null)
+            playerLookScript.enabled = false;
+    }
+
+    public void ResumeGame()
+    {
+        CloseControls(); // keeps controls submenu from sticking open
+        _pausePanel.SetActive(false);
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (playerLookScript != null)
+            playerLookScript.enabled = true;
     }
 }

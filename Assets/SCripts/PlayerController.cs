@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
 
     private Camera mainCamera;
     private CharacterController characterController;
+    private PlayerState playerState;
     private InputAction moveInput;
     private InputAction runInput;
 
@@ -33,6 +34,7 @@ public class PlayerController : MonoBehaviour
     {
         mainCamera = GetComponentInChildren<Camera>();
         characterController = GetComponent<CharacterController>();
+        playerState = GetComponent<PlayerState>();
 
         moveInput = InputSystem.actions.FindAction("Move");
         runInput = InputSystem.actions.FindAction("Sprint");
@@ -49,18 +51,31 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
-        Vector2 mouseDelta = new Vector2(Mouse.current.delta.x.ReadValue(), 
-            Mouse.current.delta.y.ReadValue()); // handles mouse movement
+        Vector2 mouseDelta = new Vector2(
+            Mouse.current.delta.x.ReadValue(),
+            Mouse.current.delta.y.ReadValue());
 
-        if(!characterController.isGrounded)
+        // Prevent movement during minigames
+        if (playerState != null && !playerState.CanMove)
+        {
+            moveVector = Vector2.zero;
+            jumped = false;
+        }
+
+        if (!characterController.isGrounded)
         {
             jumped = false;
         }
 
         currentMoveSPeed = runInput.IsPressed() ? RunningSpeed : WalkSpeed;
+
         HandleMovement(moveVector);
-        HandleLooking(mouseDelta);
-        
+
+        // Only rotate the camera when looking is allowed
+        if (playerState == null || playerState.CanLook)
+        {
+            HandleLooking(mouseDelta);
+        }
     }
 
     private void HandleMovement(Vector2 moveVector)
@@ -92,6 +107,9 @@ public class PlayerController : MonoBehaviour
 
     private void Jumped(InputAction.CallbackContext _)
     {
+        if (playerState != null && !playerState.CanMove)
+            return;
+
         jumped = true;
     }
 

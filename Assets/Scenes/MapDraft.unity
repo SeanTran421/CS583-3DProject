@@ -2086,7 +2086,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -355.4}
+  m_AnchoredPosition: {x: 0, y: -250}
   m_SizeDelta: {x: 320, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &575442535
@@ -4429,7 +4429,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 100}
   m_SizeDelta: {x: 1000, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1146522412
@@ -6024,14 +6024,14 @@ PrefabInstance:
     - target: {fileID: 5044482293980615704, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: f35748cfec2bd954885022cff2aac97d, type: 2}
+      objectReference: {fileID: 11400000, guid: 358432d52d688ef458a215b363387d86, type: 2}
     - target: {fileID: 5044482293980615704, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 6542932270507328167, guid: f35748cfec2bd954885022cff2aac97d, type: 2}
     - target: {fileID: 5044482293980615704, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
       propertyPath: m_hasFontAssetChanged
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5203465426125051679, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
       propertyPath: m_Type

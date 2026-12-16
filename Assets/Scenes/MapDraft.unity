@@ -2215,7 +2215,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -250}
+  m_AnchoredPosition: {x: 0, y: -312.1}
   m_SizeDelta: {x: 320, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &575442535
@@ -4801,6 +4801,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3795270159348055754, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
+      propertyPath: m_Volume
+      value: 0.664
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276932886581078996, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
+      propertyPath: m_Volume
+      value: 0.197
+      objectReference: {fileID: 0}
     - target: {fileID: 4444478674675066151, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.98655
@@ -4907,6 +4915,9 @@ MonoBehaviour:
 
 
     Left Shift - Sprint
+
+
+    F - Flashlight On/Off
 
 
     E - Interact

@@ -29,6 +29,10 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private GameObject _deathPanel;         // Red "You died." + Retry/Quit
     [SerializeField] private GameObject _winPanel;
 
+    [Header("Pause & Controls UI")]
+    [SerializeField] private GameObject pauseMainGroup; // holds Resume, Controls, Quit buttons
+    [SerializeField] private GameObject controlsPanel;
+
     private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
@@ -142,7 +146,7 @@ public class GameHUDController : MonoBehaviour
     private void HandleTasksUpdated(int completed, int total)
     {
         int remaining = Mathf.Max(0, total - completed);
-        ShowTemporaryBanner($"Tasks Left: {remaining}", 3.5f);
+        ShowTemporaryBanner($"Rituals Left: {remaining}", 3.5f);
     }
 
     private void ShowInteract(string prompt)
@@ -219,7 +223,7 @@ public class GameHUDController : MonoBehaviour
                 _hauntVignette.alpha = 0.25f + 0.35f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI));
 
             if (_hauntWarningText)
-                _hauntWarningText.text = $"Haunting begins in {Mathf.CeilToInt(remaining)}s!";
+                _hauntWarningText.text = $"{Mathf.CeilToInt(remaining)}";
 
             yield return null;
         }
@@ -271,5 +275,17 @@ public class GameHUDController : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void OpenControls()
+    {
+        if (pauseMainGroup != null) pauseMainGroup.SetActive(false);
+        if (controlsPanel != null) controlsPanel.SetActive(true);
+    }
+
+    public void CloseControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(false);
+        if (pauseMainGroup != null) pauseMainGroup.SetActive(true);
     }
 }

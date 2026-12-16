@@ -436,6 +436,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d850830d10cfda44ca7d542170cc5a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HolyWaterSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!1 &166667982
 GameObject:
   m_ObjectHideFlags: 0
@@ -1028,6 +1029,7 @@ MonoBehaviour:
   - {fileID: 85476987}
   - {fileID: 1596072697}
   - {fileID: 868310702}
+  <IsCompleted>k__BackingField: 0
 --- !u!1 &762288655
 GameObject:
   m_ObjectHideFlags: 0
@@ -1492,6 +1494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d850830d10cfda44ca7d542170cc5a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HolyWaterSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!114 &868310703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1647,6 +1650,101 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionPromptUI
   interactor: {fileID: 1823910285}
+  text: 
+  style:
+    m_Name: 
+    m_Normal: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_Hover: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_Active: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_Focused: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_OnNormal: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_OnHover: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_OnActive: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_OnFocused: {m_Background: {fileID: 0}, m_ScaledBackgrounds: []
+, m_TextColor:
+        r: 0
+        g: 0
+        b: 0
+        a: 1
+}
+    m_Border:
+      m_Left: 0
+      m_Right: 0
+      m_Top: 0
+      m_Bottom: 0
+    m_Margin:
+      m_Left: 0
+      m_Right: 0
+      m_Top: 0
+      m_Bottom: 0
+    m_Padding:
+      m_Left: 0
+      m_Right: 0
+      m_Top: 0
+      m_Bottom: 0
+    m_Overflow:
+      m_Left: 0
+      m_Right: 0
+      m_Top: 0
+      m_Bottom: 0
+    m_Font: {fileID: 0}
+    m_FontSize: 0
+    m_FontStyle: 0
+    m_Alignment: 0
+    m_WordWrap: 0
+    m_RichText: 1
+    m_TextClipping: 0
+    m_ImagePosition: 0
+    m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
+    m_FixedWidth: 0
+    m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
+    m_StretchWidth: 1
+    m_StretchHeight: 0
+    m_IsSDF: 0
 --- !u!4 &880825938
 Transform:
   m_ObjectHideFlags: 0
@@ -1807,6 +1905,8 @@ MonoBehaviour:
   - {fileID: 1404907687}
   - {fileID: 718286855}
   - {fileID: 2129341889}
+  <CompletedRituals>k__BackingField: 0
+  <AllRitualsCompleted>k__BackingField: 0
 --- !u!4 &1006754710
 Transform:
   m_ObjectHideFlags: 0
@@ -1967,6 +2067,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de4c877095b86d448899892f7d0c73b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaltSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!114 &1164671197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2126,6 +2227,7 @@ MonoBehaviour:
   - {fileID: 1525270122}
   - {fileID: 1994283506}
   - {fileID: 1164671196}
+  <IsCompleted>k__BackingField: 0
 --- !u!4 &1404907689
 Transform:
   m_ObjectHideFlags: 0
@@ -2339,6 +2441,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de4c877095b86d448899892f7d0c73b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaltSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!1 &1525270121
 GameObject:
   m_ObjectHideFlags: 0
@@ -2372,6 +2475,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de4c877095b86d448899892f7d0c73b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaltSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!114 &1525270123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2689,6 +2793,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d850830d10cfda44ca7d542170cc5a6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HolyWaterSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!114 &1596072698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3557,6 +3662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de4c877095b86d448899892f7d0c73b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaltSpot
+  <IsCompleted>k__BackingField: 0
 --- !u!114 &1994283507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3841,6 +3947,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollRitual
   requiredDolls: 3
+  <DollsBurned>k__BackingField: 0
+  <IsCompleted>k__BackingField: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

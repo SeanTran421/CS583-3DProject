@@ -265,6 +265,11 @@ public class GameHUDController : MonoBehaviour
         else if (!didWin && _deathPanel) _deathPanel.SetActive(true);
     }
 
+    public void ShowDeathPanel() { /* enable DeathPanel, unlock cursor, pause if needed */ }
+    public void ShowWinPanel() { /* enable WinPanel, unlock cursor, pause if needed */ }
+    public void TriggerHauntWarning() { /* show 10-second warning banner + play warning audio */ }
+    public void UpdateRitualsLeft(int remaining, int total) { /* update task/ritual counter text */ }
+
     public void OnResumeButton() => GameEvents.RaiseGamePaused(false);
     public void OnRetryButton()
     {

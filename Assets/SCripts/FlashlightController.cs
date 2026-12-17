@@ -31,5 +31,6 @@ public class FlashlightController : MonoBehaviour
     public void ToggleFlashlight()
     {
         flashlight.enabled = !flashlight.enabled;
+        FindAnyObjectByType<GameAudioListener>()?.PlayFlashlightClick();
     }
 }

@@ -67,20 +67,20 @@ public class MainMenuController : MonoBehaviour
     public void OnMusicToggled(bool isOn)
     {
         PlayerPrefs.SetInt("MusicEnabled", isOn ? 1 : 0);
-        var listener = AudioManager.Instance.GetComponent<GameAudioListener>();
+        var listener = FindAnyObjectByType<GameAudioListener>();
         if (listener) listener.ToggleMusic(isOn);
     }
 
     public void OnAudioToggled(bool isOn)
     {
         PlayerPrefs.SetInt("AudioEnabled", isOn ? 1 : 0);
-        var listener = AudioManager.Instance.GetComponent<GameAudioListener>();
+        var listener = FindAnyObjectByType<GameAudioListener>();
         if (listener) listener.ToggleAllAudio(isOn);
     }
 
     private void ApplyAudioSettings(bool musicOn, bool audioOn)
     {
-        var listener = AudioManager.Instance.GetComponent<GameAudioListener>();
+        var listener = FindAnyObjectByType<GameAudioListener>();
         if (!listener) return;
         listener.ToggleMusic(musicOn);
         listener.ToggleAllAudio(audioOn);
@@ -88,7 +88,7 @@ public class MainMenuController : MonoBehaviour
 
     private void PlayClickSound()
     {
-        var listener = AudioManager.Instance.GetComponent<GameAudioListener>();
+        var listener = FindAnyObjectByType<GameAudioListener>();
         if (listener) listener.PlayUIClick();
     }
 }

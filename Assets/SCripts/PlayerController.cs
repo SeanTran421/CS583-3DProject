@@ -41,8 +41,11 @@ public class PlayerController : MonoBehaviour
         jumpInput = InputSystem.actions.FindAction("Jump");
         jumpInput.started += Jumped;
 
-        Cursor.lockState = CursorLockMode.Locked; //for the mouse maybe
-        Cursor.visible = false; //about the mouse icon
+        if (Time.timeScale != 0f)
+        {
+            Cursor.lockState = CursorLockMode.Locked; //for the mouse maybe
+            Cursor.visible = false; //about the mouse icon
+        }
 
         currentMoveSPeed = WalkSpeed; //Tutorial said in a larger project, move each of them in separate classes
     }

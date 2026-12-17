@@ -9274,6 +9274,10 @@ PrefabInstance:
       propertyPath: m_Volume
       value: 0.547
       objectReference: {fileID: 0}
+    - target: {fileID: 3968215397949391481, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4276932886581078996, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
       propertyPath: m_Volume
       value: 0.549

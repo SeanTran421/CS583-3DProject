@@ -50,7 +50,7 @@ public class PlayerState : MonoBehaviour
 
     void ApplyCursor()
     {
-        bool freeCursor = Mode == ControlMode.Minigame || Mode == ControlMode.Dead;
+        bool freeCursor = Mode == ControlMode.Minigame || Mode == ControlMode.Dead || Time.timeScale == 0f; //From Sean: had to readjust because bugs were not letting the cursor work beginning of MapDraft
         Cursor.lockState = freeCursor ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = freeCursor;
     }

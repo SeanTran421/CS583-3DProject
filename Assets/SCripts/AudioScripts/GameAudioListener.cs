@@ -177,6 +177,15 @@ public class GameAudioListener : MonoBehaviour
 
     private void UpdateFootsteps()
     {
+        // Stop immediately if paused, game over, or hiding
+        if (_isPaused || _gameEnded || (_playerState != null && _playerState.IsHidden))
+        {
+            _stepTimer = 0f;
+            if (_footstepSource != null && _footstepSource.isPlaying)
+                _footstepSource.Stop();
+            return;
+        }
+
         float horizontalSpeed = new Vector3(_controller.velocity.x, 0f, _controller.velocity.z).magnitude;
         if (!_controller.isGrounded || horizontalSpeed < 0.5f)
         {

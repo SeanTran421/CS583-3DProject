@@ -9,6 +9,7 @@ public class GameAudioListener : MonoBehaviour
     [SerializeField] private PlayerState _playerState;
     [SerializeField] private PlayerInteractor _playerInteractor;
     [SerializeField] private CharacterController _controller;
+    [SerializeField] private RitualManager _ritualManager;
 
     [Header("Audio Sources (Assign 5 separate AudioSources)")]
     [SerializeField] private AudioSource _sfxSource;          // One-shots (clicks, footsteps, stings)
@@ -16,6 +17,8 @@ public class GameAudioListener : MonoBehaviour
     [SerializeField] private AudioSource _ghostComingSource;  // Loop: Ghost_coming
     [SerializeField] private AudioSource _heartbeatSource;    // Non-looping: Heartbeat
     [SerializeField] private AudioSource _lowStaminaSource;   // Loop: Low_stamina
+    [SerializeField] private AudioSource _footstepSource;
+    [SerializeField, Range(0f, 1f)] private float _footstepVolume = 0.25f;
 
     [Header("Loop Clips")]
     [SerializeField] private AudioClip _ambienceClip;
@@ -101,6 +104,12 @@ public class GameAudioListener : MonoBehaviour
         GameEvents.OnPlayerDied += HandlePlayerDied;
         GameEvents.OnGameOver += HandleGameOver;
         GameEvents.OnGamePaused += HandleGamePaused;
+
+        if (_ritualManager != null)
+        {
+            _ritualManager.OnRitualProgressChanged += HandleRitualCompleted;
+            _ritualManager.OnAllRitualsCompleted += HandleAllRitualsCompleted;
+        }
     }
 
     private void OnDisable()
@@ -114,6 +123,12 @@ public class GameAudioListener : MonoBehaviour
         GameEvents.OnPlayerDied -= HandlePlayerDied;
         GameEvents.OnGameOver -= HandleGameOver;
         GameEvents.OnGamePaused -= HandleGamePaused;
+
+        if (_ritualManager != null)
+        {
+            _ritualManager.OnRitualProgressChanged -= HandleRitualCompleted;
+            _ritualManager.OnAllRitualsCompleted -= HandleAllRitualsCompleted;
+        }
     }
 
     private void OnDestroy()
@@ -176,7 +191,11 @@ public class GameAudioListener : MonoBehaviour
         if (_stepTimer <= 0f)
         {
             AudioClip stepClip = isSprinting ? _sprintStepClip : _walkStepClip;
-            PlayOneShot(stepClip, isSprinting ? 0.85f : 0.65f);
+            if (_allAudioEnabled && _footstepSource != null && stepClip != null)
+            {
+                float stepMult = isSprinting ? 0.85f : 0.65f;
+                _footstepSource.PlayOneShot(stepClip, _footstepVolume * stepMult);
+            }
             _stepTimer = isSprinting ? _sprintStepInterval : _walkStepInterval;
         }
     }
@@ -325,13 +344,22 @@ public class GameAudioListener : MonoBehaviour
         StopGameplayLoops();
     }
 
+    private void HandleRitualCompleted(int completedCount)
+    {
+        PlayOneShot(_ritualCompleteClip);
+    }
+
+    private void HandleAllRitualsCompleted()
+    {
+        PlayOneShot(_winSoundClip);
+    }
+
     // Public Hooks
 
     public void PlayRitualComplete() => PlayOneShot(_ritualCompleteClip, 1f);
     public void PlayFlashlightClick() => PlayOneShot(_flashlightClickClip, 0.85f);
     public void PlayItemPickup() => PlayOneShot(_itemPickupClip, 0.9f);
     public void PlayItemDrop() => PlayOneShot(_itemDropClip, 0.9f);
-    public void PlaySprayPaint() => PlayOneShot(sprayPaintClip);
     public void PlaySprayWater() => PlayOneShot(sprayWaterClip);
     public void PlayBurnDoll() => PlayOneShot(burnDollClip);
     public void PlaySaltShaker() => PlayOneShot(saltShakerClip);

@@ -28,6 +28,7 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private GameObject _pausePanel;
     [SerializeField] private GameObject _deathPanel;         // Red "You died." + Retry/Quit
     [SerializeField] private GameObject _winPanel;
+    [SerializeField] private float winPanelDelay = 5f;
 
     [Header("Pause & Controls UI")]
     [SerializeField] private GameObject pauseMainGroup; // holds Resume, Controls, Quit buttons
@@ -44,6 +45,7 @@ public class GameHUDController : MonoBehaviour
     private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
+    private Coroutine _winDelayRoutine;
 
     private void Awake()
     {
@@ -311,8 +313,18 @@ public class GameHUDController : MonoBehaviour
         else if (!didWin && _deathPanel) _deathPanel.SetActive(true);
     }
 
+    private IEnumerator ShowWinPanelAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(winPanelDelay);
+        ShowEndScreen(true);
+    }
+
     public void ShowDeathPanel() { /* enable DeathPanel, unlock cursor, pause if needed */ }
-    public void ShowWinPanel() { /* enable WinPanel, unlock cursor, pause if needed */ }
+    public void ShowWinPanel()
+    {
+        if (_winDelayRoutine != null) return; // Prevents starting twice
+        _winDelayRoutine = StartCoroutine(ShowWinPanelAfterDelay());
+    }
     public void TriggerHauntWarning() { /* show 10-second warning banner + play warning audio */ }
     public void UpdateRitualsLeft(int remaining, int total)
     {

@@ -13,6 +13,8 @@ public class HolyWaterSpot : MonoBehaviour
         if (IsCompleted)
             return;
 
+        FindAnyObjectByType<GameAudioListener>()?.PlaySprayWater();
+
         IsCompleted = true;
 
         // Temporary visual indicator for a completed holy water spot

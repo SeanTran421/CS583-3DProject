@@ -12,6 +12,8 @@ public class SaltSpot : MonoBehaviour
         if (IsCompleted)
             return;
 
+        FindAnyObjectByType<GameAudioListener>()?.PlaySaltShaker();
+
         IsCompleted = true;
 
         // Temporarily change the object's color to show completion.

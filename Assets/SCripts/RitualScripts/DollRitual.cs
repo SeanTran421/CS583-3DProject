@@ -18,6 +18,8 @@ public class DollRitual : MonoBehaviour, IRitual
 
         DollsBurned++;
 
+        FindAnyObjectByType<GameAudioListener>()?.PlayBurnDoll();
+
         Debug.Log("Dolls burned: " + DollsBurned + "/" + requiredDolls);
 
         // Check whether all required dolls have been burned

@@ -194,6 +194,7 @@ public class GameHUDController : MonoBehaviour
 
     private void HandlePlayerCaught()
     {
+        Debug.Log($"2. GameHUDController HandlePlayerCaught fired! deathPanel assigned={_deathPanel != null}");
         GameEvents.RaisePlayerDied();
         ShowEndScreen(false);
     }

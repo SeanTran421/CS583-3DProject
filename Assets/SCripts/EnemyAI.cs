@@ -20,7 +20,7 @@ public class EnemyAI : MonoBehaviour
     public bool canSeePlayer;
     public bool playerInAttackRange;
     private float hauntTimer;
-    private float hauntWarningSeconds = 5f;
+    private float hauntWarningSeconds = 0f;
     private bool isHaunting;
     private bool isPatrolling;
     private int checkPointsRemaining;
@@ -89,7 +89,10 @@ public class EnemyAI : MonoBehaviour
         {
             playerInSightRange = false;
             playerInAttackRange = false;
+            Debug.Log($"Before CanSee: Sight={playerInSightRange}, Attack={playerInAttackRange}, playerNull={player == null}");
             canSeePlayer = false;
+            Debug.Log($"After CanSee: CanSee={canSeePlayer}, Haunting={isHaunting}, Timer={hauntTimer:F1}");
+
             CancelHaunt();
             if(isPatrolling && checkpoints != null && checkpoints.Length > 0)
             {
@@ -167,7 +170,7 @@ public class EnemyAI : MonoBehaviour
         {
             hauntTimer -= Time.deltaTime;
             if(hauntTimer <= 0f){
-                // GameEvents.RaiseHauntTimerStopped();
+                Debug.Log("1. EnemyAI calling Caught()");
                 isHaunting = false;
                 hauntTimer = 0f;
                 playerState.Caught();

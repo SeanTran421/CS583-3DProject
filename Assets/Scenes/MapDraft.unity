@@ -6191,7 +6191,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4740180804698133539, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5062445242781926167, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6255,7 +6255,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: attackRange
-      value: 2
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: reachDistance
@@ -7392,6 +7392,11 @@ MeshFilter:
 --- !u!4 &928217061 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5062445242781926167, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+  m_PrefabInstance: {fileID: 770635595}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &928217062 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2882062405952992980, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
   m_PrefabInstance: {fileID: 770635595}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &937759329
@@ -9375,6 +9380,10 @@ PrefabInstance:
       propertyPath: _footstepSource
       value: 
       objectReference: {fileID: 340413827}
+    - target: {fileID: 6839947775902941176, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
+      propertyPath: enemyAudioSource
+      value: 
+      objectReference: {fileID: 928217062}
     - target: {fileID: 6839947775902941176, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
       propertyPath: _ritualCompleteClip
       value: 

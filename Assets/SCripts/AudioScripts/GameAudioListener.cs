@@ -112,6 +112,8 @@ public class GameAudioListener : MonoBehaviour
             _ritualManager.OnRitualProgressChanged += HandleRitualCompleted;
             _ritualManager.OnAllRitualsCompleted += HandleAllRitualsCompleted;
         }
+
+        GameEvents.OnPlayerDied += StopGhostSound;
     }
 
     private void OnDisable()
@@ -131,6 +133,8 @@ public class GameAudioListener : MonoBehaviour
             _ritualManager.OnRitualProgressChanged -= HandleRitualCompleted;
             _ritualManager.OnAllRitualsCompleted -= HandleAllRitualsCompleted;
         }
+
+        GameEvents.OnPlayerDied -= StopGhostSound;
     }
 
     private void OnDestroy()
@@ -378,6 +382,14 @@ public class GameAudioListener : MonoBehaviour
     private void HandleAllRitualsCompleted()
     {
         PlayOneShot(_winSoundClip);
+    }
+
+    private void StopGhostSound()
+    {
+        if (enemyAudioSource != null && enemyAudioSource.isPlaying)
+        {
+            enemyAudioSource.Stop();
+        }
     }
 
     // Public Hooks

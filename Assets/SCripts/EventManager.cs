@@ -12,6 +12,9 @@ public class EventManager : MonoBehaviour
     [Header("Lighting")]
     [SerializeField] private Light[] lights;
 
+    [Header("LightHidingSpots")]
+    [SerializeField] private Light[] hideLights;
+
     [Header("UI and Audio")]
     [SerializeField] private GameHUDController hudController;
     [SerializeField] private GameAudioListener audioListener;
@@ -29,6 +32,7 @@ public class EventManager : MonoBehaviour
         ritualCompleted = true;
 
         TurnOffLights();
+        TurnOnSpots();
         StartCoroutine(HauntSequence());
 
         Debug.Log("Ritual Completed!");
@@ -54,6 +58,44 @@ public class EventManager : MonoBehaviour
             if (light != null)
             {
                 light.enabled = false;
+            }
+        }
+    }
+
+    private void TurnOnSpots()
+    {
+        Debug.Log("Turn on spots is on");
+        if (hideLights == null)
+        {
+            Debug.Log("HideLights is NulL!");
+            return;
+        }
+
+        foreach (Light light in hideLights)
+        {
+            if(light != null)
+            {
+                light.enabled = true;
+                Debug.Log("Enabled: " + light.name);
+            }
+        }
+    }
+
+    private void TurnOffSpots()
+    {
+        Debug.Log("Turn off spots is on");
+        if (hideLights == null)
+        {
+            Debug.Log("HideLights is NulL!");
+            return;
+        }
+
+        foreach (Light light in hideLights)
+        {
+            if (light != null)
+            {
+                light.enabled = false;
+                Debug.Log("Disabled: " + light.name);
             }
         }
     }

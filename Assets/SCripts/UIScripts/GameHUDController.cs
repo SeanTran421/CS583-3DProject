@@ -267,7 +267,12 @@ public class GameHUDController : MonoBehaviour
 
     private void StopHauntVisual()
     {
-        if (_hauntRoutine != null) StopCoroutine(_hauntRoutine);
+        if (_hauntRoutine != null)
+        {
+            StopCoroutine(_hauntRoutine);
+            _hauntRoutine = null;
+        }
+
         if (_hauntVignette) _hauntVignette.alpha = 0f;
         if (_hauntWarningText) _hauntWarningText.gameObject.SetActive(false);
     }
@@ -353,6 +358,7 @@ public class GameHUDController : MonoBehaviour
     public void ShowWinPanel()
     {
         if (_winDelayRoutine != null) return; // Prevents starting twice
+
         _winDelayRoutine = StartCoroutine(ShowWinPanelAfterDelay());
     }
     public void TriggerHauntWarning()

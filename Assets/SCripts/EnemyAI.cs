@@ -134,6 +134,8 @@ public class EnemyAI : MonoBehaviour
                 CancelHaunt();
                 SetEnemyVisible(false);
             }
+
+            return;
             
         }
 
@@ -142,12 +144,15 @@ public class EnemyAI : MonoBehaviour
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
         canSeePlayer = playerInSightRange && CanSeePlayer();
         //if enemy is able to see the enemy and attack then it takes opportunity to haunt and then attack
-        if(canSeePlayer && playerInAttackRange)
+        if (canSeePlayer && playerInAttackRange)
         {
             isWaiting = false;
             waitTimer = 0f;
-            StartHaunt();
-            return;
+            if (!isHaunting)
+            {
+                StartHaunt();
+            }
+            // removed 'return;' here so it reaches the countdown below
         }
         //if player runs then we can't attack, so we stop the warning
         else if(isHaunting && (!canSeePlayer || !playerInAttackRange))
@@ -309,11 +314,11 @@ public class EnemyAI : MonoBehaviour
         }
         if (visible)
         {
-            if(checkpoints != null && checkpoints.Length > 0 && checkpoints[0] != null)
+            agent.enabled = true;
+            if (checkpoints != null && checkpoints.Length > 0 && checkpoints[0] != null)
             {
                 agent.Warp(checkpoints[0].position);
             }
-            agent.enabled = true;
             agent.isStopped = false;
         }
         else

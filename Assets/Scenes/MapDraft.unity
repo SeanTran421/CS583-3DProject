@@ -3845,7 +3845,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 72e78ad28d5b34383a8ade3875a3aa44, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8891b470e4d814b49aeac164e342b25f, type: 2}
     - target: {fileID: 919132149155446097, guid: 72e78ad28d5b34383a8ade3875a3aa44, type: 3}
@@ -6069,23 +6069,23 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
-      propertyPath: checkpoints.Array.data[0]
+      propertyPath: 'checkpoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1898194769}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
-      propertyPath: checkpoints.Array.data[1]
+      propertyPath: 'checkpoints.Array.data[1]'
       value: 
       objectReference: {fileID: 2078644464}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
-      propertyPath: checkpoints.Array.data[2]
+      propertyPath: 'checkpoints.Array.data[2]'
       value: 
       objectReference: {fileID: 1529151503}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
-      propertyPath: checkpoints.Array.data[3]
+      propertyPath: 'checkpoints.Array.data[3]'
       value: 
       objectReference: {fileID: 1028374471}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
-      propertyPath: checkpoints.Array.data[4]
+      propertyPath: 'checkpoints.Array.data[4]'
       value: 
       objectReference: {fileID: 4472303}
     - target: {fileID: 8452079709404231700, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
@@ -11705,6 +11705,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 118015328}
     - target: {fileID: 8102164980213546030, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
+      propertyPath: ritualManager
+      value: 
+      objectReference: {fileID: 164779328}
+    - target: {fileID: 8102164980213546030, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
       propertyPath: pauseMainGroup
       value: 
       objectReference: {fileID: 771190756}
@@ -14290,6 +14294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
   flashlight: {fileID: 721750289}
+  playerState: {fileID: 0}
 --- !u!65 &1839859458
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16202,7 +16207,7 @@ Transform:
   m_GameObject: {fileID: 2068289007}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.928, y: 1.004, z: -3.965}
+  m_LocalPosition: {x: 6.409, y: 0.998, z: -3.82}
   m_LocalScale: {x: 0.4, y: 0.1, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []

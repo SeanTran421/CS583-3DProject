@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -6,16 +7,21 @@ public class EventManager : MonoBehaviour
 
     [Header("Enemy")]
     [SerializeField] private GameObject enemy;
+    [SerializeField] private float hauntWarningDelay = 10f;
 
     [Header("Lighting")]
     [SerializeField] private Light[] lights;
+
+    [Header("UI and Audio")]
+    [SerializeField] private GameHUDController hudController;
+    [SerializeField] private GameAudioListener audioListener;
 
     [Header("Game Progress")]
     [SerializeField] private bool ritualCompleted = false;
 
     public void CompleteRitual()
     {
-        if(ritualCompleted)
+        if (ritualCompleted)
         {
             return;
         }
@@ -23,16 +29,29 @@ public class EventManager : MonoBehaviour
         ritualCompleted = true;
 
         TurnOffLights();
-        ActivateEnemy();
+        StartCoroutine(HauntSequence());
 
         Debug.Log("Ritual Completed!");
     }
 
+    private IEnumerator HauntSequence()
+    {
+        // Trigger the 10-second pre-haunt warning on the HUD
+        if (hudController != null)
+            hudController.TriggerHauntWarning();
+
+        yield return new WaitForSeconds(hauntWarningDelay);
+
+        ActivateEnemy();
+    }
+
     private void TurnOffLights()
     {
+        if (lights == null) return;
+
         foreach (Light light in lights)
         {
-            if (lights != null)
+            if (light != null)
             {
                 light.enabled = false;
             }
@@ -45,6 +64,9 @@ public class EventManager : MonoBehaviour
         {
             enemy.SetActive(true);
         }
+
+        if (audioListener != null)
+            audioListener.SetEnemyHauntAudio(true);
     }
 
 }

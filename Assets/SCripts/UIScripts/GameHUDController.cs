@@ -32,6 +32,11 @@ public class GameHUDController : MonoBehaviour
     [Header("Pause & Controls UI")]
     [SerializeField] private GameObject pauseMainGroup; // holds Resume, Controls, Quit buttons
     [SerializeField] private GameObject controlsPanel;
+    [SerializeField] private MonoBehaviour playerLookScript;
+
+    [Header("Ritual HUD")]
+    [SerializeField] private TextMeshProUGUI ritualsLeftText;
+    [SerializeField] private RitualManager ritualManager;
 
     private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
@@ -62,6 +67,34 @@ public class GameHUDController : MonoBehaviour
 
         // Stamina bar starts hidden until Shift is held
         if (_staminaBar) _staminaBar.gameObject.SetActive(false);
+
+        if (ritualManager == null)
+            ritualManager = FindAnyObjectByType<RitualManager>();
+
+        if (ritualManager != null)
+        {
+            // Initialize UI at start (e.g., "Rituals Left: 3")
+            UpdateRitualsLeft(ritualManager.TotalRituals - ritualManager.CompletedRituals, ritualManager.TotalRituals);
+
+            // Subscribe to updates
+            ritualManager.OnRitualProgressChanged += HandleRitualProgress;
+            ritualManager.OnAllRitualsCompleted += ShowWinPanel;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (ritualManager != null)
+        {
+            ritualManager.OnRitualProgressChanged -= HandleRitualProgress;
+            ritualManager.OnAllRitualsCompleted -= ShowWinPanel;
+        }
+    }
+
+    private void HandleRitualProgress(int completedCount)
+    {
+        int remaining = ritualManager.TotalRituals - completedCount;
+        UpdateRitualsLeft(remaining, ritualManager.TotalRituals);
     }
 
     private void OnEnable()
@@ -268,7 +301,13 @@ public class GameHUDController : MonoBehaviour
     public void ShowDeathPanel() { /* enable DeathPanel, unlock cursor, pause if needed */ }
     public void ShowWinPanel() { /* enable WinPanel, unlock cursor, pause if needed */ }
     public void TriggerHauntWarning() { /* show 10-second warning banner + play warning audio */ }
-    public void UpdateRitualsLeft(int remaining, int total) { /* update task/ritual counter text */ }
+    public void UpdateRitualsLeft(int remaining, int total)
+    {
+        if (ritualsLeftText != null)
+        {
+            ritualsLeftText.text = $"Rituals Left: {remaining}";
+        }
+    }
 
     public void OnResumeButton() => GameEvents.RaiseGamePaused(false);
     public void OnRetryButton()
@@ -292,5 +331,28 @@ public class GameHUDController : MonoBehaviour
     {
         if (controlsPanel != null) controlsPanel.SetActive(false);
         if (pauseMainGroup != null) pauseMainGroup.SetActive(true);
+    }
+
+    public void PauseGame()
+    {
+        _pausePanel.SetActive(true);
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (playerLookScript != null)
+            playerLookScript.enabled = false;
+    }
+
+    public void ResumeGame()
+    {
+        CloseControls(); // keeps controls submenu from sticking open
+        _pausePanel.SetActive(false);
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (playerLookScript != null)
+            playerLookScript.enabled = true;
     }
 }

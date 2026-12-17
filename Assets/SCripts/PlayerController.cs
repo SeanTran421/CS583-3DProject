@@ -50,6 +50,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f || Cursor.lockState != CursorLockMode.Locked)
+            return;
+
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector2 mouseDelta = new Vector2(
             Mouse.current.delta.x.ReadValue(),

@@ -38,6 +38,9 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI ritualsLeftText;
     [SerializeField] private RitualManager ritualManager;
 
+    [Header("Intro Popup")]
+    [SerializeField] private GameObject introPopupPanel;
+
     private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
@@ -79,6 +82,14 @@ public class GameHUDController : MonoBehaviour
             // Subscribe to updates
             ritualManager.OnRitualProgressChanged += HandleRitualProgress;
             ritualManager.OnAllRitualsCompleted += ShowWinPanel;
+        }
+
+        if (introPopupPanel != null)
+        {
+            introPopupPanel.SetActive(true);
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
     }
 
@@ -265,6 +276,8 @@ public class GameHUDController : MonoBehaviour
 
     private void TogglePause(bool isPaused)
     {
+        if (introPopupPanel != null && introPopupPanel.activeSelf) return;
+
         if (_playerState != null && _playerState.IsDead) return;
 
         if (_pausePanel) _pausePanel.SetActive(isPaused);
@@ -354,5 +367,15 @@ public class GameHUDController : MonoBehaviour
 
         if (playerLookScript != null)
             playerLookScript.enabled = true;
+    }
+
+    public void CloseIntroPopup()
+    {
+        if (introPopupPanel != null)
+            introPopupPanel.SetActive(false);
+
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 }

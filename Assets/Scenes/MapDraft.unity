@@ -1509,7 +1509,7 @@ GameObject:
   - component: {fileID: 178945178}
   - component: {fileID: 178945177}
   - component: {fileID: 178945176}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1746,7 +1746,7 @@ GameObject:
   - component: {fileID: 239318141}
   - component: {fileID: 239318143}
   - component: {fileID: 239318142}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1873,7 +1873,7 @@ GameObject:
   - component: {fileID: 245426880}
   - component: {fileID: 245426879}
   - component: {fileID: 245426878}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1966,7 +1966,7 @@ GameObject:
   - component: {fileID: 264441555}
   - component: {fileID: 264441554}
   - component: {fileID: 264441553}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Lot_Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2531,7 +2531,7 @@ GameObject:
   - component: {fileID: 340416362}
   - component: {fileID: 340416364}
   - component: {fileID: 340416363}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3203,7 +3203,7 @@ GameObject:
   - component: {fileID: 441216545}
   - component: {fileID: 441216547}
   - component: {fileID: 441216546}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3330,7 +3330,7 @@ GameObject:
   - component: {fileID: 451680944}
   - component: {fileID: 451680943}
   - component: {fileID: 451680942}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4091,7 +4091,7 @@ GameObject:
   - component: {fileID: 547422772}
   - component: {fileID: 547422771}
   - component: {fileID: 547422770}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4928,7 +4928,7 @@ GameObject:
   - component: {fileID: 649647314}
   - component: {fileID: 649647316}
   - component: {fileID: 649647315}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6191,7 +6191,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4740180804698133539, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5062445242781926167, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6237,6 +6237,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7689398203012625785, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+      propertyPath: m_StoppingDistance
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1832766646}
+    - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+      propertyPath: waitTime
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+      propertyPath: sightRange
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+      propertyPath: attackRange
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
+      propertyPath: reachDistance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7698431866035883323, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
       propertyPath: 'checkpoints.Array.data[0]'
       value: 
@@ -6261,7 +6285,8 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -0.018
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4583983237390343166, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5062445242781926167, guid: 951bc99fdb1ba524d8c95e7af1374f94, type: 3}
@@ -6585,7 +6610,7 @@ GameObject:
   - component: {fileID: 801084898}
   - component: {fileID: 801084897}
   - component: {fileID: 801084896}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6678,7 +6703,7 @@ GameObject:
   - component: {fileID: 823986860}
   - component: {fileID: 823986859}
   - component: {fileID: 823986858}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Lot_Ground (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10045,7 +10070,7 @@ GameObject:
   - component: {fileID: 1236172587}
   - component: {fileID: 1236172589}
   - component: {fileID: 1236172588}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11005,7 +11030,7 @@ GameObject:
   - component: {fileID: 1390120560}
   - component: {fileID: 1390120562}
   - component: {fileID: 1390120561}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11132,7 +11157,7 @@ GameObject:
   - component: {fileID: 1394307770}
   - component: {fileID: 1394307769}
   - component: {fileID: 1394307768}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11809,7 +11834,7 @@ GameObject:
   - component: {fileID: 1509080829}
   - component: {fileID: 1509080828}
   - component: {fileID: 1509080827}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Road
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11921,7 +11946,7 @@ GameObject:
   - component: {fileID: 1516097612}
   - component: {fileID: 1516097611}
   - component: {fileID: 1516097610}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12673,7 +12698,7 @@ GameObject:
   - component: {fileID: 1619994297}
   - component: {fileID: 1619994296}
   - component: {fileID: 1619994295}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_02 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12861,7 +12886,7 @@ GameObject:
   - component: {fileID: 1638111057}
   - component: {fileID: 1638111059}
   - component: {fileID: 1638111058}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13126,7 +13151,7 @@ GameObject:
   - component: {fileID: 1640967767}
   - component: {fileID: 1640967766}
   - component: {fileID: 1640967765}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bedroom_Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13554,7 +13579,7 @@ GameObject:
   - component: {fileID: 1649270074}
   - component: {fileID: 1649270073}
   - component: {fileID: 1649270072}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: House_Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13691,7 +13716,7 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 960
   m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0
@@ -14220,7 +14245,7 @@ GameObject:
   - component: {fileID: 1765954245}
   - component: {fileID: 1765954247}
   - component: {fileID: 1765954246}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14401,7 +14426,7 @@ GameObject:
   - component: {fileID: 1800711031}
   - component: {fileID: 1800711030}
   - component: {fileID: 1800711029}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bathroom_Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15123,6 +15148,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
   flashlight: {fileID: 721750289}
   playerState: {fileID: 0}
+--- !u!4 &1832766646 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 303013464414927971, guid: 3af9b0db02e87df49a7ef273cea5444b, type: 3}
+  m_PrefabInstance: {fileID: 1829436405}
+  m_PrefabAsset: {fileID: 0}
 --- !u!65 &1839859458
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16421,7 +16451,7 @@ GameObject:
   - component: {fileID: 2011473960}
   - component: {fileID: 2011473962}
   - component: {fileID: 2011473961}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamp2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27090,7 +27120,7 @@ GameObject:
   - component: {fileID: 1749239433274441878}
   - component: {fileID: 715014125360498740}
   - component: {fileID: 1312355965}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lamps_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}

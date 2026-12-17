@@ -154,7 +154,22 @@ public class GameAudioListener : MonoBehaviour
         _isExhausted = false;
 
         StopAllAudioCleanly();
+
+        // Unsubscribe from the previous scene's RitualManager
+        if (_ritualManager != null)
+        {
+            _ritualManager.OnRitualProgressChanged -= HandleRitualCompleted;
+            _ritualManager.OnAllRitualsCompleted -= HandleAllRitualsCompleted;
+        }
+
         FindSceneReferences();
+
+        // Subscribe to the newly loaded scene's RitualManager
+        if (_ritualManager != null)
+        {
+            _ritualManager.OnRitualProgressChanged += HandleRitualCompleted;
+            _ritualManager.OnAllRitualsCompleted += HandleAllRitualsCompleted;
+        }
 
         if (_ambienceSource && _ambienceClip)
         {

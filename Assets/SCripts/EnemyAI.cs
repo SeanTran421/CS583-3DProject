@@ -53,13 +53,15 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
+        Debug.Log($"EnemyAI: completed={ritualManager.CompletedRituals}, lastPatrolled={lastPatrolledRitualCount}, checkpoints={(checkpoints != null ? checkpoints.Length : 0)}, active={isEnemyActive}");
+
         //checks that necessary objects are not null
-        if(ritualManager == null || playerState == null)
+        if (ritualManager == null || playerState == null)
         {
             return;
         }
 
-        if((ritualManager.CompletedRituals == 0 || ritualManager.CompletedRituals == 2 || ritualManager.CompletedRituals == 3) && ritualManager.CompletedRituals > lastPatrolledRitualCount)
+        if((ritualManager.CompletedRituals == 1 || ritualManager.CompletedRituals == 2 || ritualManager.CompletedRituals == 3) && ritualManager.CompletedRituals > lastPatrolledRitualCount)
         {
             lastPatrolledRitualCount = ritualManager.CompletedRituals;
             if(checkpoints != null && checkpoints.Length > 0)
@@ -140,6 +142,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         //enemy checks player positon, is the player insightrange, can the enemy attack
+        Debug.Log($"Checking range! Active={isEnemyActive}, Sight={sightRange}, Attack={attackRange}, Mask={whatIsPlayer.value}");
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
         canSeePlayer = playerInSightRange && CanSeePlayer();

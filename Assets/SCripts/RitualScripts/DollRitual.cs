@@ -29,7 +29,7 @@ public class DollRitual : MonoBehaviour, IRitual
 
             // Temporary visual indicator for ritual completion
             // Remove when final visuals are implemented
-            GetComponent<Renderer>().material.color = Color.green;
+            // GetComponent<Renderer>().material.color = Color.green;
 
             // Disable further interactions with the fireplace
             GetComponent<SimpleInteractable>().enabled = false;

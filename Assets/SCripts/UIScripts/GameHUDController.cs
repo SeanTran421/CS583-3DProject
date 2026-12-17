@@ -23,6 +23,7 @@ public class GameHUDController : MonoBehaviour
     [Header("Haunt / Clock Visual Warning")]
     [SerializeField] private CanvasGroup _hauntVignette;
     [SerializeField] private TMP_Text _hauntWarningText;
+    [SerializeField] private float hauntWarningDelay = 5f;
 
     [Header("Menus & End Screens")]
     [SerializeField] private GameObject _pausePanel;
@@ -46,6 +47,7 @@ public class GameHUDController : MonoBehaviour
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
     private Coroutine _winDelayRoutine;
+    private Coroutine _hauntWarningDelayRoutine;
 
     private void Awake()
     {
@@ -108,6 +110,14 @@ public class GameHUDController : MonoBehaviour
     {
         int remaining = ritualManager.TotalRituals - completedCount;
         UpdateRitualsLeft(remaining, ritualManager.TotalRituals);
+
+        if (completedCount == 1 || completedCount == 3)
+        {
+            if (_hauntWarningDelayRoutine != null)
+                StopCoroutine(_hauntWarningDelayRoutine);
+
+            _hauntWarningDelayRoutine = StartCoroutine(TriggerHauntWarningAfterDelay());
+        }
     }
 
     private void OnEnable()
@@ -268,12 +278,9 @@ public class GameHUDController : MonoBehaviour
             if (_hauntVignette)
                 _hauntVignette.alpha = 0.25f + 0.35f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI));
 
-            if (_hauntWarningText)
-                _hauntWarningText.text = $"{Mathf.CeilToInt(remaining)}";
-
             yield return null;
         }
-        StopHauntVisual();
+        GameEvents.RaiseHauntTimerStopped();
     }
 
     private void TogglePause(bool isPaused)
@@ -319,13 +326,24 @@ public class GameHUDController : MonoBehaviour
         ShowEndScreen(true);
     }
 
+    private IEnumerator TriggerHauntWarningAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(hauntWarningDelay);
+        _hauntWarningDelayRoutine = null;
+        TriggerHauntWarning();
+    }
+
     public void ShowDeathPanel() { /* enable DeathPanel, unlock cursor, pause if needed */ }
     public void ShowWinPanel()
     {
         if (_winDelayRoutine != null) return; // Prevents starting twice
         _winDelayRoutine = StartCoroutine(ShowWinPanelAfterDelay());
     }
-    public void TriggerHauntWarning() { /* show 10-second warning banner + play warning audio */ }
+    public void TriggerHauntWarning()
+    {
+        float warningSeconds = 10f;
+        GameEvents.RaiseHauntTimerStarted(warningSeconds);
+    }
     public void UpdateRitualsLeft(int remaining, int total)
     {
         if (ritualsLeftText != null)

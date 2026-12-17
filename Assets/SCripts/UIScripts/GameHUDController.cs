@@ -281,6 +281,7 @@ public class GameHUDController : MonoBehaviour
             yield return null;
         }
         GameEvents.RaiseHauntTimerStopped();
+        FindAnyObjectByType<EventManager>()?.StartHaunt();
     }
 
     private void TogglePause(bool isPaused)

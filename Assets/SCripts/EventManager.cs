@@ -8,6 +8,7 @@ public class EventManager : MonoBehaviour
     [Header("Enemy")]
     [SerializeField] private GameObject enemy;
     [SerializeField] private float hauntWarningDelay = 10f;
+    [SerializeField] private float hauntDuration = 30f;
 
     [Header("Lighting")]
     [SerializeField] private Light[] lights;
@@ -38,6 +39,31 @@ public class EventManager : MonoBehaviour
         Debug.Log("Ritual Completed!");
     }
 
+    public void StartHaunt()
+    {
+        TurnOffLights();
+        TurnOnSpots();
+        ActivateEnemy();
+
+        if (_hauntDurationRoutine != null)
+            StopCoroutine(_hauntDurationRoutine);
+        _hauntDurationRoutine = StartCoroutine(HauntDurationRoutine());
+    }
+
+    public void EndHaunt()
+    {
+        TurnOffSpots();
+        TurnOnLights();
+
+        if (enemy != null)
+            enemy.SetActive(false);
+
+        if (audioListener != null)
+            audioListener.SetEnemyHauntAudio(false);
+    }
+
+    private Coroutine _hauntDurationRoutine;
+
     private IEnumerator HauntSequence()
     {
         // Trigger the 10-second pre-haunt warning on the HUD
@@ -60,6 +86,31 @@ public class EventManager : MonoBehaviour
                 light.enabled = false;
             }
         }
+
+        if (audioListener == null)
+            audioListener = FindAnyObjectByType<GameAudioListener>();
+
+        if (audioListener != null)
+            audioListener.PlayLightOff();
+    }
+
+    private void TurnOnLights()
+    {
+        if (lights == null) return;
+
+        foreach (Light light in lights)
+        {
+            if (light != null)
+            {
+                light.enabled = true;
+            }
+        }
+
+        if (audioListener == null)
+            audioListener = FindAnyObjectByType<GameAudioListener>();
+
+        if (audioListener != null)
+            audioListener.PlayLightOn();
     }
 
     private void TurnOnSpots()
@@ -111,4 +162,9 @@ public class EventManager : MonoBehaviour
             audioListener.SetEnemyHauntAudio(true);
     }
 
+    private IEnumerator HauntDurationRoutine()
+    {
+        yield return new WaitForSeconds(hauntDuration);
+        EndHaunt();
+    }
 }

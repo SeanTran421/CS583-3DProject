@@ -9319,9 +9319,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6839947775902941176, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
+      propertyPath: _lightOnClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0601ce49135948041b477b8ef5f3658b, type: 3}
+    - target: {fileID: 6839947775902941176, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
       propertyPath: burnDollClip
       value: 
       objectReference: {fileID: 8300000, guid: 2ad6ba2b04da95a4b905c81e7f6d9087, type: 3}
+    - target: {fileID: 6839947775902941176, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
+      propertyPath: _lightOffClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7cbeae26eafeb534cbd6d836e0ee2e18, type: 3}
     - target: {fileID: 6839947775902941176, guid: 860d92df5a85e6a48a78a9b3afe90554, type: 3}
       propertyPath: _ritualManager
       value: 
@@ -12788,6 +12796,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EventManager
   enemy: {fileID: 1955273260}
   hauntWarningDelay: 10
+  hauntDuration: 30
   lights:
   - {fileID: 1765954247}
   - {fileID: 2011473962}

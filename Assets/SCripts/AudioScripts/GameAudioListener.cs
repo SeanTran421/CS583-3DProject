@@ -38,6 +38,8 @@ public class GameAudioListener : MonoBehaviour
     [SerializeField] private AudioClip _toggleClip;
     [SerializeField] private AudioClip _walkStepClip;
     [SerializeField] private AudioClip _winSoundClip;
+    [SerializeField] private AudioClip _lightOnClip;
+    [SerializeField] private AudioClip _lightOffClip;
 
     [Header("Footstep & Volume Tuning")]
     [SerializeField] private float _walkStepInterval = 0.52f;
@@ -388,6 +390,8 @@ public class GameAudioListener : MonoBehaviour
     public void PlayBurnDoll() => PlayOneShot(burnDollClip);
     public void PlaySaltShaker() => PlayOneShot(saltShakerClip);
     public void PlayEnemySpotted() => PlayOneShot(enemySpottedClip);
+    public void PlayLightOn() => PlayOneShot(_lightOnClip, 0.9f);
+    public void PlayLightOff() => PlayOneShot(_lightOffClip, 0.9f);
 
     public void SetEnemyHauntAudio(bool active)
     {

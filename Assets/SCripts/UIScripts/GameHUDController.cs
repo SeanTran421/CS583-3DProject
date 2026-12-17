@@ -43,6 +43,9 @@ public class GameHUDController : MonoBehaviour
     [Header("Intro Popup")]
     [SerializeField] private GameObject introPopupPanel;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource ambientSource;
+
     private CanvasGroup _bannerCanvasGroup;
     private Coroutine _popupRoutine;
     private Coroutine _hauntRoutine;
@@ -141,6 +144,7 @@ public class GameHUDController : MonoBehaviour
         GameEvents.OnHauntTimerStopped += StopHauntVisual;
         GameEvents.OnGamePaused += TogglePause;
         GameEvents.OnGameOver += ShowEndScreen;
+        GameEvents.OnGameOver += HandleGameOver;
     }
 
     private void OnDisable()
@@ -164,6 +168,7 @@ public class GameHUDController : MonoBehaviour
         GameEvents.OnHauntTimerStopped -= StopHauntVisual;
         GameEvents.OnGamePaused -= TogglePause;
         GameEvents.OnGameOver -= ShowEndScreen;
+        GameEvents.OnGameOver -= HandleGameOver;
     }
 
     // Called by PlayerHudHelper when Shift is pressed or released
@@ -317,6 +322,10 @@ public class GameHUDController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
+        if (_pausePanel) _pausePanel.SetActive(false);
+        if (_cursorDot) _cursorDot.SetActive(false);
+        if (playerLookScript) playerLookScript.enabled = false;
+
         if (didWin && _winPanel) _winPanel.SetActive(true);
         else if (!didWin && _deathPanel) _deathPanel.SetActive(true);
     }
@@ -332,6 +341,12 @@ public class GameHUDController : MonoBehaviour
         yield return new WaitForSecondsRealtime(hauntWarningDelay);
         _hauntWarningDelayRoutine = null;
         TriggerHauntWarning();
+    }
+
+    private void HandleGameOver(bool didWin)
+    {
+        if (didWin && ambientSource != null)
+            ambientSource.Stop();
     }
 
     public void ShowDeathPanel() { /* enable DeathPanel, unlock cursor, pause if needed */ }

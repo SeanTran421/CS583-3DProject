@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 
@@ -19,6 +20,9 @@ public class HidingSpot : MonoBehaviour, IInteractable
     [SerializeField] float yawLimit = 60f;
     [SerializeField] float pitchLimit = 25f;
     [SerializeField] float lookSensitivity = 0.1f;
+
+    [Header("Text")]
+    [SerializeField] TextMeshProUGUI leavePromptText;
 
     // ---- Hooks for the enemy AI (not needed yet) ----
     /// <summary>The spot the player is hiding in right now, or null.</summary>
@@ -44,6 +48,8 @@ public class HidingSpot : MonoBehaviour, IInteractable
     {
         if (hidePoint == null || exitPoint == null)
             Debug.LogError($"HidingSpot on {name} needs both a HidePoint and an ExitPoint assigned.", this);
+
+        if (leavePromptText != null) leavePromptText.gameObject.SetActive(false);
     }
 
     // ---------- IInteractable ----------
@@ -85,11 +91,19 @@ public class HidingSpot : MonoBehaviour, IInteractable
         yaw = 0f;
         pitch = 0f;
         settled = true;
+
+        if (leavePromptText != null)
+        {
+            leavePromptText.text = "[E] Leave";
+            leavePromptText.gameObject.SetActive(true);
+        }
     }
 
     IEnumerator ExitRoutine()
     {
         settled = false;
+
+        if (leavePromptText != null) leavePromptText.gameObject.SetActive(false);
 
         Vector3 startPos = camT.position;
         Quaternion startRot = camT.rotation;
@@ -176,14 +190,6 @@ public class HidingSpot : MonoBehaviour, IInteractable
         pitch = Mathf.Clamp(pitch - look.y * lookSensitivity, -pitchLimit, pitchLimit);
 
         camT.SetPositionAndRotation(hidePoint.position, hidePoint.rotation * Quaternion.Euler(pitch, yaw, 0f));
-    }
-
-    void OnGUI()
-    {
-        if (!occupied || !settled) return;
-        var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 22 };
-        style.normal.textColor = Color.white;
-        GUI.Label(new Rect(Screen.width * 0.5f - 200, Screen.height - 90, 400, 40), "[E] Leave", style);
     }
 
     void OnDrawGizmosSelected()

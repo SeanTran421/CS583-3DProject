@@ -46,6 +46,7 @@ public class RitualManager : MonoBehaviour
                 + "/" + TotalRituals);
 
             OnRitualProgressChanged?.Invoke(CompletedRituals);
+            GameEvents.RaiseTasksUpdated(CompletedRituals, TotalRituals);
         }
 
         // Check whether every required ritual has been completed

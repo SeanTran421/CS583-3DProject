@@ -3,13 +3,26 @@ using UnityEngine.InputSystem;
 
 public class FlashlightController : MonoBehaviour
 {
-
     [SerializeField] private Light flashlight;
+    [SerializeField] private PlayerState playerState;
 
-    // Update is called once per frame
+    void Awake()
+    {
+        if (playerState == null)
+            playerState = FindAnyObjectByType<PlayerState>();
+    }
+
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        // Prevent flashlight toggling during minigames
+        if (playerState != null &&
+            playerState.Mode == ControlMode.Minigame)
+        {
+            return;
+        }
+
+        if (Keyboard.current != null &&
+            Keyboard.current.fKey.wasPressedThisFrame)
         {
             ToggleFlashlight();
         }

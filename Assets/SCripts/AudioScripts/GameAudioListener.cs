@@ -398,8 +398,19 @@ public class GameAudioListener : MonoBehaviour
     public void SetMasterAudioEnabled(bool enabled)
     {
         _allAudioEnabled = enabled;
-        AudioListener.volume = enabled ? 1f : 0f;
-        PlayToggle();
+
+        if (_sfxSource) _sfxSource.mute = !enabled;
+        if (_footstepSource) _footstepSource.mute = !enabled;
+
+        if (!enabled)
+        {
+            if (_sfxSource) _sfxSource.Stop();
+            if (_footstepSource) _footstepSource.Stop();
+        }
+        else
+        {
+            PlayToggle();
+        }
     }
 
     public void SetBackgroundMusicEnabled(bool enabled)

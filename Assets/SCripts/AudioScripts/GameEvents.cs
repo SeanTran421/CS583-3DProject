@@ -29,6 +29,7 @@ public static class GameEvents
     public static event Action OnObjectDropped;
     public static event Action OnRitualCompleted;
     public static event Action OnPlayerDied;
+    public static event Action OnRitualStepCompleted;
 
     // Broadcast Helpers (Teammates call these)
     public static void RaiseStaminaChanged(float current, float max) => OnStaminaChanged?.Invoke(current, max);
@@ -56,4 +57,5 @@ public static class GameEvents
     public static void RaiseObjectDropped() => OnObjectDropped?.Invoke();
     public static void RaiseRitualCompleted() => OnRitualCompleted?.Invoke();
     public static void RaisePlayerDied() => OnPlayerDied?.Invoke();
+    public static void TriggerRitualStepCompleted() => OnRitualStepCompleted?.Invoke();
 }

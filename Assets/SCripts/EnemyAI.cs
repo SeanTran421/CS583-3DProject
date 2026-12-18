@@ -26,7 +26,8 @@ public class EnemyAI : MonoBehaviour
     private int checkPointsRemaining;
     private int lastPatrolledRitualCount = -1;
     private bool isEnemyActive;
-    
+    private bool _hasShownSprintHint = false;
+
     private PlayerState playerState;
     private RitualManager ritualManager;
     private Renderer[] enemyRenderers;
@@ -148,11 +149,19 @@ public class EnemyAI : MonoBehaviour
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
         canSeePlayer = playerInSightRange && CanSeePlayer();
+
+        if (canSeePlayer && !_hasShownSprintHint)
+        {
+            _hasShownSprintHint = true;
+            GameEvents.RaiseTutorialPopup("Hold Shift to Sprint", 3f);
+        }
+
         //if enemy is able to see the enemy and attack then it takes opportunity to haunt and then attack
         if (canSeePlayer && playerInAttackRange)
         {
             isWaiting = false;
             waitTimer = 0f;
+
             if (!isHaunting)
             {
                 StartHaunt();

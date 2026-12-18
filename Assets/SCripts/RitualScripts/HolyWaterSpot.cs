@@ -17,6 +17,8 @@ public class HolyWaterSpot : MonoBehaviour
 
         IsCompleted = true;
 
+        GameEvents.TriggerRitualStepCompleted();
+
         // Temporary visual indicator for a completed holy water spot
         GetComponent<Renderer>().material.color = Color.cyan;
 

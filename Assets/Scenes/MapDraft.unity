@@ -13177,7 +13177,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EventManager
   enemy: {fileID: 1955273260}
   hauntWarningDelay: 10
-  hauntDuration: 30
   lights:
   - {fileID: 1765954247}
   - {fileID: 2011473962}
@@ -13846,7 +13845,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1646770771
 Transform:
   m_ObjectHideFlags: 0

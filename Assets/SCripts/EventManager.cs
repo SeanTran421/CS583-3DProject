@@ -8,7 +8,6 @@ public class EventManager : MonoBehaviour
     [Header("Enemy")]
     [SerializeField] private GameObject enemy;
     [SerializeField] private float hauntWarningDelay = 10f;
-    [SerializeField] private float hauntDuration = 30f;
 
     [Header("Lighting")]
     [SerializeField] private Light[] lights;
@@ -41,28 +40,35 @@ public class EventManager : MonoBehaviour
 
     public void StartHaunt()
     {
+        if (_isHauntActive) return;
+        _isHauntActive = true;
+
         TurnOffLights();
         //TurnOnSpots();
         ActivateEnemy();
 
-        if (_hauntDurationRoutine != null)
-            StopCoroutine(_hauntDurationRoutine);
-        _hauntDurationRoutine = StartCoroutine(HauntDurationRoutine());
+        GameEvents.RaiseTutorialPopup("[F] Flashlight", 3f);
     }
 
     public void EndHaunt()
     {
+        if (!_isHauntActive) return;
+        _isHauntActive = false;
+
         //TurnOffSpots();
         TurnOnLights();
 
         if (enemy != null)
             enemy.SetActive(false);
 
+        if (audioListener == null)
+            audioListener = FindAnyObjectByType<GameAudioListener>();
+
         if (audioListener != null)
             audioListener.SetEnemyHauntAudio(false);
     }
 
-    private Coroutine _hauntDurationRoutine;
+    private bool _isHauntActive;
 
     private IEnumerator HauntSequence()
     {
@@ -72,7 +78,7 @@ public class EventManager : MonoBehaviour
 
         yield return new WaitForSeconds(hauntWarningDelay);
 
-        ActivateEnemy();
+        StartHaunt();
     }
 
     private void TurnOffLights()
@@ -162,9 +168,13 @@ public class EventManager : MonoBehaviour
             audioListener.SetEnemyHauntAudio(true);
     }
 
-    private IEnumerator HauntDurationRoutine()
+    private void OnEnable()
     {
-        yield return new WaitForSeconds(hauntDuration);
-        EndHaunt();
+        GameEvents.OnRitualStepCompleted += EndHaunt;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnRitualStepCompleted -= EndHaunt;
     }
 }

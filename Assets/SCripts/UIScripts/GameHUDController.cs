@@ -260,10 +260,10 @@ public class GameHUDController : MonoBehaviour
         _popupBannerText.gameObject.SetActive(false);
     }
 
-    private void StartHauntVisual(float warningSeconds)
+    private void StartHauntVisual(float duration)
     {
         if (_hauntRoutine != null) StopCoroutine(_hauntRoutine);
-        _hauntRoutine = StartCoroutine(HauntPulseRoutine(warningSeconds));
+        _hauntRoutine = StartCoroutine(HauntPulseRoutine());
     }
 
     private void StopHauntVisual()
@@ -278,9 +278,9 @@ public class GameHUDController : MonoBehaviour
         if (_hauntWarningText) _hauntWarningText.gameObject.SetActive(false);
     }
 
-    private IEnumerator HauntPulseRoutine(float warningSeconds)
+    private IEnumerator HauntPulseRoutine()
     {
-        float remaining = warningSeconds;
+        float remaining = 10;
         if (_hauntWarningText) _hauntWarningText.gameObject.SetActive(true);
 
         while (remaining > 0f)

@@ -57,6 +57,8 @@ public class ChantingRitual : MonoBehaviour, IRitual
             Debug.Log("Chanting ritual completed");
 
             CloseRitual();
+
+            GameEvents.TriggerRitualStepCompleted();
         }
         else
         {

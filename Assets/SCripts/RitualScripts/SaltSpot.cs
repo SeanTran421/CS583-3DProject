@@ -16,6 +16,8 @@ public class SaltSpot : MonoBehaviour
 
         IsCompleted = true;
 
+        GameEvents.TriggerRitualStepCompleted();
+
         // Temporarily change the object's color to show completion.
         // Replace with an actual salt pile later.
         GetComponent<Renderer>().material.color = Color.white;

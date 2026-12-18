@@ -220,8 +220,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.97, y: 2.44, z: 1}
+  m_Center: {x: 0.1, y: 0.6, z: 0.05}
 --- !u!23 &2636423
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -578,8 +578,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 2.65, z: 1}
+  m_Center: {x: 0.47, y: 1.01, z: 0.44}
 --- !u!23 &19976005
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2809,7 +2809,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0.01, y: -0.27, z: -0.13}
 --- !u!23 &348520227
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6793,8 +6793,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 2.65, z: 1}
+  m_Center: {x: 0, y: 0.64, z: 0}
 --- !u!23 &799815896
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10960,8 +10960,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.007137896, y: 0.0069589326, z: 0.016402462}
-  m_Center: {x: -0.000000007450581, y: 0.00014653683, z: 0.008018729}
+  m_Size: {x: 0.007137896, y: 0.001, z: 0.016402462}
+  m_Center: {x: -0.000000007450581, y: 0.00002, z: 0.008018729}
 --- !u!1 &1328699176
 GameObject:
   m_ObjectHideFlags: 0
@@ -12671,6 +12671,10 @@ PrefabInstance:
       propertyPath: introPopupPanel
       value: 
       objectReference: {fileID: 2088986391}
+    - target: {fileID: 8102164980213546030, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
+      propertyPath: _hauntWarningText
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3517481572143345392, guid: 234bb60040e04d943a551b03e34fdf3b, type: 3}
@@ -15038,8 +15042,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0.12, y: 0.16, z: -0.08}
 --- !u!23 &1813032512
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -86486,8 +86490,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4353719961472663578, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
+      propertyPath: m_Size.x
+      value: 2.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353719961472663578, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
+      propertyPath: m_Size.y
+      value: 1.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353719961472663578, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
+      propertyPath: m_Size.z
+      value: 2.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353719961472663578, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4353719961472663578, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
+      propertyPath: m_Center.x
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 7777790576555838568, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
       propertyPath: m_Enabled

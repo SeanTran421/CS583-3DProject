@@ -86509,6 +86509,10 @@ PrefabInstance:
       propertyPath: m_Center.x
       value: 0.93
       objectReference: {fileID: 0}
+    - target: {fileID: 4353719961472663578, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7777790576555838568, guid: 0ac23c7d2f023ef43921b033388fcb93, type: 3}
       propertyPath: m_Enabled
       value: 0

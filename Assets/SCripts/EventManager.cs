@@ -13,8 +13,8 @@ public class EventManager : MonoBehaviour
     [Header("Lighting")]
     [SerializeField] private Light[] lights;
 
-    [Header("LightHidingSpots")]
-    [SerializeField] private Light[] hideLights;
+    //[Header("LightHidingSpots")]
+    //[SerializeField] private Light[] hideLights;
 
     [Header("UI and Audio")]
     [SerializeField] private GameHUDController hudController;
@@ -33,7 +33,7 @@ public class EventManager : MonoBehaviour
         ritualCompleted = true;
 
         TurnOffLights();
-        TurnOnSpots();
+        //TurnOnSpots();
         StartCoroutine(HauntSequence());
 
         Debug.Log("Ritual Completed!");
@@ -42,7 +42,7 @@ public class EventManager : MonoBehaviour
     public void StartHaunt()
     {
         TurnOffLights();
-        TurnOnSpots();
+        //TurnOnSpots();
         ActivateEnemy();
 
         if (_hauntDurationRoutine != null)
@@ -52,7 +52,7 @@ public class EventManager : MonoBehaviour
 
     public void EndHaunt()
     {
-        TurnOffSpots();
+        //TurnOffSpots();
         TurnOnLights();
 
         if (enemy != null)
@@ -113,7 +113,7 @@ public class EventManager : MonoBehaviour
             audioListener.PlayLightOn();
     }
 
-    private void TurnOnSpots()
+    /*private void TurnOnSpots()
     {
         Debug.Log("Turn on spots is on");
         if (hideLights == null)
@@ -131,7 +131,7 @@ public class EventManager : MonoBehaviour
             }
         }
     }
-
+    
     private void TurnOffSpots()
     {
         Debug.Log("Turn off spots is on");
@@ -150,7 +150,7 @@ public class EventManager : MonoBehaviour
             }
         }
     }
-
+    */
     private void ActivateEnemy()
     {
         if (enemy != null)
